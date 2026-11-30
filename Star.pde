@@ -1,10 +1,7 @@
-
 class Star
 {
-
   private int x;
   private int y;
-
 
   public Star()
   {
@@ -12,11 +9,11 @@ class Star
     y = (int)(Math.random() * height);
   }
 
- 
   public void show()
   {
     stroke(255);
     strokeWeight(2);
+
     point(x, y);
   }
 }
