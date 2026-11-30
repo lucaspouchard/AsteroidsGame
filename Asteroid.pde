@@ -1,4 +1,4 @@
-ArrayList<Asteroid> asteroids = new ArrayList<Asteroid>();
+
 
 class Asteroid extends Floater
 {
@@ -75,36 +75,5 @@ class Asteroid extends Floater
 }
 
 
-public void createAsteroids()
-{
-  for (int i = 0; i < 5; i++)
-  {
-    asteroids.add(new Asteroid());
-  }
-}
 
-
-public void updateAsteroids()
-{
-  for (int i = asteroids.size() - 1; i >= 0; i--)
-  {
-    Asteroid a = asteroids.get(i);
-
-    float distance = dist(
-      (float)myShip.myCenterX,
-      (float)myShip.myCenterY,
-      (float)a.getCenterX(),
-      (float)a.getCenterY()
-    );
-
-    if (distance < 20)
-    {
-      asteroids.remove(i);
-    }
-    else
-    {
-      a.move();
-      a.show();
-    }
-  }
 }
