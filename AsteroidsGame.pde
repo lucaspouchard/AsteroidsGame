@@ -4,10 +4,14 @@ Star[] stars;
 
 public void setup()
 {
+
+  
   size(800, 600);
 
   
   myShip = new Spaceship();
+  
+  createAsteroids(); 
 
  
   stars = new Star[100];
@@ -31,6 +35,8 @@ public void draw()
   
   myShip.show();
   myShip.move();
+  
+  updateAsteroids();
 }
 
 
