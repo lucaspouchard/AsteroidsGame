@@ -1,7 +1,7 @@
-
 class Floater
 {
   protected int corners;
+
   protected int[] xCorners;
   protected int[] yCorners;
 
@@ -15,7 +15,6 @@ class Floater
 
   protected double myPointDirection;
 
-  
   public void accelerate(double dAmount)
   {
     double dRadians = myPointDirection * (Math.PI / 180);
@@ -24,19 +23,16 @@ class Floater
     myYspeed += dAmount * Math.sin(dRadians);
   }
 
-
   public void turn(double degreesOfRotation)
   {
     myPointDirection += degreesOfRotation;
   }
 
-  
   public void move()
   {
     myCenterX += myXspeed;
     myCenterY += myYspeed;
 
-  
     if (myCenterX > width)
     {
       myCenterX = 0;
@@ -45,7 +41,6 @@ class Floater
     {
       myCenterX = width;
     }
-
 
     if (myCenterY > height)
     {
@@ -57,11 +52,12 @@ class Floater
     }
   }
 
-  
   public void show()
   {
     fill(myColor);
     stroke(myColor);
+
+    pushMatrix();
 
     translate((float)myCenterX, (float)myCenterY);
 
@@ -72,18 +68,14 @@ class Floater
 
     beginShape();
 
-    for (int nI = 0; nI < corners; nI++)
+    for (int i = 0; i < corners; i++)
     {
-      vertex(xCorners[nI], yCorners[nI]);
+      vertex(xCorners[i], yCorners[i]);
     }
 
     endShape(CLOSE);
 
-    rotate(-dRadians);
-
-    translate(
-      -(float)myCenterX,
-      -(float)myCenterY
-    );
+    popMatrix();
   }
 }
+
