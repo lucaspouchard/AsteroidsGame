@@ -73,7 +73,6 @@ class Asteroid extends Floater
 }
 
 
-// CREATE AND UPDATE ASTEROIDS
 
 void createAsteroids()
 {
