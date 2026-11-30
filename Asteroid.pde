@@ -1,11 +1,8 @@
-
 ArrayList<Asteroid> asteroids = new ArrayList<Asteroid>();
-
 
 class Asteroid extends Floater
 {
   private double myTurnSpeed;
-
 
   public Asteroid()
   {
@@ -38,26 +35,44 @@ class Asteroid extends Floater
     }
   }
 
-
   public void move()
   {
     turn(myTurnSpeed);
-    super.move();
-  }
 
+    myCenterX += myXspeed;
+    myCenterY += myYspeed;
+
+    if (myCenterX > width)
+    {
+      myCenterX = 0;
+    }
+
+    if (myCenterX < 0)
+    {
+      myCenterX = width;
+    }
+
+    if (myCenterY > height)
+    {
+      myCenterY = 0;
+    }
+
+    if (myCenterY < 0)
+    {
+      myCenterY = height;
+    }
+  }
 
   public double getCenterX()
   {
     return myCenterX;
   }
 
-
   public double getCenterY()
   {
     return myCenterY;
   }
 }
-
 
 
 public void createAsteroids()
@@ -67,7 +82,6 @@ public void createAsteroids()
     asteroids.add(new Asteroid());
   }
 }
-
 
 
 public void updateAsteroids()
