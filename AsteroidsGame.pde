@@ -1,7 +1,7 @@
 
 Spaceship myShip;
 Star[] stars;
-
+ArrayList <Asteroid> asteroids = new ArrayList<>();
 public void setup()
 {
 
