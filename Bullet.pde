@@ -1,11 +1,11 @@
 class Bullet extends Floater {
-  Bullet(Spaceship theShip) {
-    myCenterX = theShip.getX();
-    myCenterY = theShip.getY();
-    myXspeed = theShip.getXspeed();
-    myYspeed = theShip.getYspeed();
-    myPointDirection = theShip.getPointDirection();
-    accelerate(6.0);   // push so it moves faster than the ship
+  Bullet(Spaceship) {
+    myCenterX = Spaceship.getX();
+    myCenterY = Spaceship.getY();
+    myXspeed = Spaceship.getXspeed();
+    myYspeed = Spaceship.getYspeed();
+    myPointDirection = Spaceship.getPointDirection();
+    accelerate(6.0);  
   }
 
   public void show() {
