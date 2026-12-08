@@ -89,20 +89,34 @@ void updateAsteroids()
     Asteroid a = asteroids.get(i);
 
     float distance = dist(
-      (float)myShip.myCenterX,
-      (float)myShip.myCenterY,
-      (float)a.getCenterX(),
+      (float)myShip.myCenterX, 
+      (float)myShip.myCenterY, 
+      (float)a.getCenterX(), 
       (float)a.getCenterY()
-    );
+      );
+
 
     if (distance < 20)
     {
       asteroids.remove(i);
-    }
-    else
+    } else
     {
       a.move();
       a.show();
+    }
+
+    for (int j = bullets.size()-1; j>-1; j-- ) {
+      distance = dist(
+        (float)bullets.get(j).getX(), 
+        (float)bullets.get(j).getY(), 
+        (float)a.getCenterX(), 
+        (float)a.getCenterY()
+        );
+
+      if (distance < 20)
+      {
+        asteroids.remove(i);
+      }
     }
   }
 }
