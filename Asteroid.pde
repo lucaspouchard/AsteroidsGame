@@ -74,13 +74,7 @@ class Asteroid extends Floater
 
 
 
-void createAsteroids()
-{
-  for (int i = 0; i < 5; i++)
-  {
-    asteroids.add(new Asteroid());
-  }
-}
+
 
 void updateAsteroids()
 {
