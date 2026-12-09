@@ -6,6 +6,7 @@ void setup()
 {
   size(800, 600);
 
+myShip = new Spaceship();
 
   createAsteroids()
 
