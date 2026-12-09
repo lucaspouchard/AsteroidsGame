@@ -8,7 +8,7 @@ void setup()
 
   myShip = new Spaceship();
 
-  createAsteroids();
+ void createAsteroids();
 
   stars = new Star[100];
 
