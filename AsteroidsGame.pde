@@ -8,7 +8,13 @@ void setup()
 
   myShip = new Spaceship();
 
- void createAsteroids();
+ void createAsteroids()
+{
+  for (int i = 0; i < 5; i++)
+  {
+    asteroids.add(new Asteroid());
+  }
+}
 
   stars = new Star[100];
 
